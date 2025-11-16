@@ -1,17 +1,3 @@
-"""
-AI FATIGUE MONITOR — NO PHONE DETECTION (FINAL FAST VERSION)
-
-Features:
-- Drowsiness detection (EAR)
-- Yawn detection (MAR)
-- Head tilt detection
-- Hand-on-face detection (after 4 seconds)
-- Voice alerts with "sir"
-- Focus score + emoji
-- User ID based CSV + TXT logs
-- Camera view like mobile selfie (1280x720 + flip)
-"""
-
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -21,7 +7,7 @@ import winsound
 import matplotlib.pyplot as plt
 import threading  # for non-blocking beep
 
-# ----------------- Offline voice (TTS) -----------------
+
 try:
     import pyttsx3
     tts_engine = pyttsx3.init()
@@ -40,7 +26,7 @@ def _beep_alert():
 
 def speak(message: str):
     """Non-blocking double beep + optional text-to-speech with 'sir'."""
-    # Run beep in background
+
     threading.Thread(target=_beep_alert, daemon=True).start()
 
     # Text-to-speech
@@ -52,12 +38,11 @@ def speak(message: str):
         pass
 
 
-# ----------------- USER ID & log file names -----------------
 USER_ID = input("Enter your ID: ")
 CSV_LOG = f"{USER_ID}_fatigue_log.csv"
 TXT_REPORT = f"{USER_ID}_fatigue_report.txt"
 
-# ----------------- Mediapipe setup -----------------
+
 mp_face = mp.solutions.face_mesh
 mp_hands = mp.solutions.hands
 
@@ -76,7 +61,7 @@ YAWN_COOLDOWN = 4.0             # seconds between two yawn alerts
 YAWN_FRAMES_REQUIRED = 12       # continuous frames mouth must be wide open
 
 
-# ----------------- EAR & MAR computation -----------------
+
 def calculate_ear(lm, eye):
     """
     Eye Aspect Ratio (EAR):
@@ -103,9 +88,8 @@ def calculate_mar(lm, mouth):
 
 
 def main():
-    # --------- Camera setup (mobile-like view) ---------
+   
     cap = cv2.VideoCapture(0)
-    # Set 16:9 aspect ratio like mobile (720p)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
@@ -329,3 +313,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
